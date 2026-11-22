@@ -1,7 +1,6 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
@@ -11,6 +10,38 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+  images: {
+    formats: ["image/avif", "image/webp"],
+  },
+  async redirects() {
+    return [
+      {
+        // Where "Download GRID Pro" goes: the hosted APK until GRID Pro is on
+        // Google Play, then set GRID_PRO_DOWNLOAD_URL to the store link.
+        source: "/download/pro",
+        destination:
+          process.env.GRID_PRO_DOWNLOAD_URL ?? "/downloads/grid-pro.apk",
+        permanent: false,
+      },
+    ];
+  },
+  async headers() {
+    return [
+      {
+        source: "/downloads/:file*.apk",
+        headers: [
+          {
+            key: "Content-Type",
+            value: "application/vnd.android.package-archive",
+          },
+          {
+            key: "Content-Disposition",
+            value: 'attachment; filename="GRID-Pro.apk"',
+          },
+        ],
+      },
+    ];
   },
 };
 

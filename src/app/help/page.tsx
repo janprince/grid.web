@@ -1,0 +1,63 @@
+import type { Metadata } from "next";
+
+import { ButtonLink, Container, Faq, Overline } from "@/components/ui";
+import { site, telLink, whatsappLink } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: "Help",
+  description: "Get help with GRID and GRID Pro: call, WhatsApp or email us.",
+};
+
+const questions = [
+  {
+    q: "I paid but my ECG token or bill hasn't come through.",
+    a: "Most payments finish in under a minute. Open Activity in the app to see where it stands. If it says failed, you have not been charged, or a refund is on the way. If you're unsure, WhatsApp us with the reference.",
+  },
+  {
+    q: "I didn't get the Mobile Money prompt.",
+    a: "Make sure your phone is on and unlocked. You can also approve it from your wallet's menu under pending approvals. GRID will never ask for your PIN.",
+  },
+  {
+    q: "What if no professional is available for my booking?",
+    a: "GRID holds your payment until the job is done. If no one can take the job, you get your money back.",
+  },
+  {
+    q: "How do I join GRID Pro?",
+    a: "Apply on this site. We text you the GRID Pro app; sign in with the same number and finish your verification in the app.",
+  },
+  {
+    q: "How do I delete my account?",
+    a: "See the account deletion page for the steps.",
+  },
+];
+
+export default function HelpPage() {
+  return (
+    <section className="py-12 sm:py-16">
+      <Container className="max-w-3xl">
+        <Overline>Help</Overline>
+        <h1 className="mt-2 text-[34px] font-extrabold leading-tight tracking-[-0.02em] sm:text-[42px]">
+          We&apos;re here to help
+        </h1>
+        <p className="mt-3 text-[17px] text-muted">{site.support.hours}.</p>
+
+        <div className="mt-8 grid gap-3 sm:grid-cols-3">
+          <ButtonLink href={whatsappLink("Hi GRID, I need help.")}>
+            WhatsApp us
+          </ButtonLink>
+          <ButtonLink href={telLink()} variant="secondary">
+            Call {site.support.phone}
+          </ButtonLink>
+          <ButtonLink href={`mailto:${site.support.email}`} variant="secondary">
+            Email us
+          </ButtonLink>
+        </div>
+
+        <h2 className="mt-14 text-[22px] font-bold">Common questions</h2>
+        <div className="mt-5">
+          <Faq items={questions} />
+        </div>
+      </Container>
+    </section>
+  );
+}
