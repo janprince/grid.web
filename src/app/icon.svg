@@ -1,9 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="18" fill="#13294B"/>
-  <g transform="translate(16 16) scale(0.32)">
-    <rect x="0" y="0" width="44" height="44" rx="13.2" fill="#FFFFFF"/>
-    <rect x="56" y="0" width="44" height="44" rx="13.2" fill="#FFFFFF"/>
-    <rect x="0" y="56" width="44" height="44" rx="13.2" fill="#FFFFFF"/>
-    <rect x="56" y="56" width="44" height="44" rx="13.2" fill="#F4C76A"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <rect width="1024" height="1024" rx="288" fill="#13294B"/>
+  <path fill="#FFFFFF" d="M368 224H728C768 224 800 256 800 296V376H376V648H616V800H352C281 800 224 743 224 672V368C224 288 288 224 368 224ZM504 464H800V624H648V584H504Z"/>
+  <path fill="#F4C76A" d="M648 656H800V800H648Z"/>
 </svg>

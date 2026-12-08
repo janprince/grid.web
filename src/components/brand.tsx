@@ -6,43 +6,35 @@
 
 type MarkProps = {
   size?: number;
-  /** White cells, for navy surfaces. */
+  /** A white G, for navy surfaces. */
   light?: boolean;
   className?: string;
 };
 
 /**
- * A 2×2 grid of rounded cells — a home's rooms — with one light on: the
- * bottom-right cell is always amber.
+ * The GRID mark: a block G whose lower-right corner is a separate lit
+ * (amber) square. Same geometry as `GridGlyph` in both apps and the app
+ * icons (DOCUMENTATION/app-icons/monogram/GRID.svg).
  */
 export function GridMark({ size = 28, light = false, className }: MarkProps) {
-  // Proportions from GridGlyph: gap 0.12, cell (1 - gap) / 2, radius 0.3 × cell.
-  const gap = 12;
-  const cell = 44;
-  const r = 13.2;
-  const fill = light ? "#FFFFFF" : "#13294B";
   return (
     <svg
       width={size}
       height={size}
-      viewBox="0 0 100 100"
+      viewBox="224 224 576 576"
       aria-hidden="true"
       className={className}
     >
-      <rect x="0" y="0" width={cell} height={cell} rx={r} fill={fill} />
-      <rect x={cell + gap} y="0" width={cell} height={cell} rx={r} fill={fill} />
-      <rect x="0" y={cell + gap} width={cell} height={cell} rx={r} fill={fill} />
-      <rect
-        x={cell + gap}
-        y={cell + gap}
-        width={cell}
-        height={cell}
-        rx={r}
-        fill="#F4C76A"
-      />
+      <path d={G_BODY} fill={light ? "#FFFFFF" : "#13294B"} />
+      <path d={G_CELL} fill="#F4C76A" />
     </svg>
   );
 }
+
+/** The G's outline and its lit cell, in the 1024 artboard of the app icon. */
+export const G_BODY =
+  "M368 224H728C768 224 800 256 800 296V376H376V648H616V800H352C281 800 224 743 224 672V368C224 288 288 224 368 224ZM504 464H800V624H648V584H504Z";
+export const G_CELL = "M648 656H800V800H648Z";
 
 /** The mark and "GRID" side by side. */
 export function Wordmark({
