@@ -36,13 +36,15 @@ export const G_BODY =
   "M368 224H728C768 224 800 256 800 296V376H376V648H616V800H352C281 800 224 743 224 672V368C224 288 288 224 368 224ZM504 464H800V624H648V584H504Z";
 export const G_CELL = "M648 656H800V800H648Z";
 
-/** The mark and "GRID" side by side. */
+/** The mark and "GRID" side by side, with the app's PRO badge for GRID Pro. */
 export function Wordmark({
   light = false,
   size = 22,
+  pro = false,
 }: {
   light?: boolean;
   size?: number;
+  pro?: boolean;
 }) {
   return (
     <span
@@ -56,6 +58,22 @@ export function Wordmark({
     >
       <GridMark size={size * 1.05} light={light} />
       GRID
+      {pro && (
+        <span
+          style={{
+            fontSize: size * 0.5,
+            lineHeight: 1,
+            letterSpacing: "0.08em",
+            padding: `${size * 0.15}px ${size * 0.27}px`,
+            marginLeft: size * -0.12,
+            borderRadius: size * 0.24,
+            background: light ? "#F4C76A" : "#13294B",
+            color: light ? "#0B1C37" : "#FFFFFF",
+          }}
+        >
+          PRO
+        </span>
+      )}
     </span>
   );
 }

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 
-import { TrackLead } from "@/components/meta-pixel";
 import { CheckList, Container } from "@/components/ui";
 import { baseRequirements } from "@/content/trades";
 
@@ -15,7 +14,7 @@ export const metadata: Metadata = {
 export default function NextStepsPage() {
   return (
     <section className="bg-subtle py-10 sm:py-16">
-      <Container className="max-w-2xl">
+      <Container width="max-w-2xl">
         <div className="rounded-[var(--radius-hero)] bg-white p-6 shadow-[var(--shadow-raised)] sm:p-10">
           <Suspense fallback={<div className="h-64" />}>
             <NextHeader />
@@ -37,8 +36,8 @@ export default function NextStepsPage() {
                 Ghana Card and take a selfie. We use them only to verify you.
               </li>
               <li>
-                <span className="font-bold text-ink">4.</span> Submit. We
-                review every application and let you know.
+                <span className="font-bold text-ink">4.</span> Submit. We review
+                every application and let you know.
               </li>
             </ol>
           </div>
@@ -57,7 +56,6 @@ export default function NextStepsPage() {
           </p>
         </div>
       </Container>
-      <TrackLead />
     </section>
   );
 }

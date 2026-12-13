@@ -3,10 +3,12 @@ import localFont from "next/font/local";
 
 import { Attribution } from "@/components/attribution";
 import { MetaPixel } from "@/components/meta-pixel";
-import { SiteFooter, SiteHeader } from "@/components/site-chrome";
+import { SiteHeader } from "@/components/navigation";
+import { SiteFooter } from "@/components/site-chrome";
 import { site } from "@/lib/site";
 
 import "./globals.css";
+import "./website.css";
 
 const jakarta = localFont({
   src: "./fonts/PlusJakartaSans-Variable.ttf",
@@ -38,7 +40,11 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-GH" className={jakarta.variable}>
+    <html
+      data-scroll-behavior="smooth"
+      lang="en-GH"
+      className={jakarta.variable}
+    >
       <body className="flex min-h-dvh flex-col">
         <a
           href="#main"

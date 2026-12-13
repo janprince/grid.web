@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 
@@ -28,13 +27,15 @@ export function ButtonLink({
 /** Page-width container with the 20px phone gutter. */
 export function Container({
   children,
+  width = "max-w-6xl",
   className = "",
 }: {
   children: ReactNode;
   className?: string;
+  width?: "max-w-6xl" | "max-w-3xl" | "max-w-2xl";
 }) {
   return (
-    <div className={`mx-auto w-full max-w-6xl px-5 sm:px-8 ${className}`}>
+    <div className={`mx-auto w-full px-5 sm:px-8 ${width} ${className}`}>
       {children}
     </div>
   );
@@ -95,45 +96,9 @@ export function NavyPanel({
   id?: string;
 }) {
   return (
-    <div
-      className={`relative overflow-hidden bg-navy text-white ${className}`}
-    >
+    <div className={`relative overflow-hidden bg-navy text-white ${className}`}>
       <GridTexture id={id} />
       <div className="relative">{children}</div>
-    </div>
-  );
-}
-
-/** A service's 3D render on its warm tile. */
-export function ServiceArt({
-  slug,
-  size = 96,
-  className = "",
-  priority = false,
-  fluid = false,
-}: {
-  slug: string;
-  size?: number;
-  className?: string;
-  priority?: boolean;
-  /** Fill the width of its box instead of a fixed size. */
-  fluid?: boolean;
-}) {
-  return (
-    <div
-      className={`overflow-hidden rounded-[22%] bg-tile ${
-        fluid ? "aspect-square w-full rounded-[18px]" : ""
-      } ${className}`}
-      style={fluid ? undefined : { width: size, height: size }}
-    >
-      <Image
-        src={`/services/${slug}.webp`}
-        alt=""
-        width={size}
-        height={size}
-        priority={priority}
-        className="h-full w-full object-cover"
-      />
     </div>
   );
 }

@@ -7,9 +7,10 @@
 export const site = {
   name: "GRID",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://grid.com.gh",
-  tagline: "Pay bills and book trusted home services.",
+  tagline: "One app for everything home.",
+  play: "https://play.google.com/store/apps/details?id=com.grid.home",
   description:
-    "Top up ECG, pay water and TV, and book cleaning, laundry, AC servicing or pest control at fixed prices in Accra. Paid with Mobile Money.",
+    "Pay for ECG, water, TV, airtime and data with Mobile Money on Android. Cleaning, laundry, AC servicing and pest control are coming soon in Accra.",
 
   support: {
     /** PLACEHOLDER */

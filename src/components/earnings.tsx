@@ -4,69 +4,57 @@ import {
   getCatalogue,
   type CataloguePackage,
 } from "@/lib/catalogue";
-import { site } from "@/lib/site";
-
-/** "You keep 85% of every job", from the live fee. */
-export async function KeepShare() {
-  const catalogue = await getCatalogue();
-  const fee = catalogue?.feePercent ?? site.fallbackFeePercent;
-  return <>{100 - fee}%</>;
-}
-
 /** "Deep clean · 2 bedrooms", "Wash & iron, per bag". */
 function packageLabel(p: CataloguePackage) {
-  const name = p.group && p.group !== p.name ? `${p.group} · ${p.name}` : p.name;
+  const name =
+    p.group && p.group !== p.name ? `${p.group} · ${p.name}` : p.name;
   return p.unitLabel ? `${name}, per ${p.unitLabel}` : name;
 }
 
-/** One package per group (the smallest), for a short overview. */
-function onePerGroup(packages: CataloguePackage[]) {
-  const seen = new Set<string>();
-  return packages.filter((p) => {
-    if (seen.has(p.group)) return false;
-    seen.add(p.group);
-    return true;
-  });
+export function EarningsExample({
+  job,
+  fee,
+}: {
+  job: CataloguePackage;
+  fee: number;
+}) {
+  return (
+    <div className="border-t border-line-strong pt-4 text-sm text-muted">
+      <div>{packageLabel(job)}</div>
+      <strong className="mt-1 block text-lg text-success">
+        {cedis(earningFor(job.price, fee))}
+      </strong>
+    </div>
+  );
 }
 
 /**
  * What a professional earns per job for one service, straight from GRID's
  * prices. Renders nothing if the prices can't be read.
  */
-export async function EarningsTable({
-  service,
-  limit,
-}: {
-  service: string;
-  limit?: number;
-}) {
+export async function EarningsTable({ service }: { service: string }) {
   const catalogue = await getCatalogue();
   const found = catalogue?.services.find((s) => s.slug === service);
   if (!catalogue || !found || found.packages.length === 0) return null;
 
-  const packages =
-    limit === undefined
-      ? found.packages
-      : onePerGroup(found.packages).slice(0, limit);
-
   return (
     <div className="overflow-hidden rounded-[var(--radius-card)] bg-white shadow-[var(--shadow-raised)]">
-      <div className="flex justify-between border-b border-line px-5 py-3 text-[12px] font-bold uppercase tracking-[0.08em] text-muted sm:px-6">
+      <div className="flex flex-wrap justify-between border-b border-line px-5 py-3 text-[12px] font-bold uppercase tracking-[0.08em] text-muted sm:px-6">
         <span>Job</span>
-        <span>You earn</span>
+        <span>Estimated pay</span>
       </div>
       <ul className="divide-y divide-line">
-        {packages.map((p) => (
+        {found.packages.map((p) => (
           <li
             key={p.id}
-            className="flex items-center justify-between gap-4 px-5 py-3.5 sm:px-6"
+            className="flex items-center justify-between gap-3 px-5 py-3.5 sm:px-6"
           >
             <span>
               <span className="block text-[15px] font-semibold leading-snug">
                 {packageLabel(p)}
               </span>
               <span className="tabular mt-0.5 block text-[13.5px] text-muted">
-                Customer pays {cedis(p.price)}
+                Estimated price {cedis(p.price)}
               </span>
             </span>
             <span className="tabular shrink-0 text-right text-[17px] font-extrabold text-success">
@@ -75,20 +63,12 @@ export async function EarningsTable({
           </li>
         ))}
       </ul>
-      <p className="border-t border-line bg-subtle px-5 py-3 text-[13px] text-muted sm:px-6">
-        GRID sets every price. You keep {100 - catalogue.feePercent}% of each
-        job, paid to your Mobile Money.
-      </p>
+      <div className="border-t border-line bg-subtle px-5 py-3 text-[13px] text-muted sm:px-6">
+        You’ll keep {100 - catalogue.feePercent}% of each job, paid to your
+        Mobile Money.
+      </div>
     </div>
   );
-}
-
-/** "From GH₵ 180" for a service, or nothing. */
-export async function FromPrice({ service }: { service: string }) {
-  const catalogue = await getCatalogue();
-  const found = catalogue?.services.find((s) => s.slug === service);
-  if (!found) return null;
-  return <>From {cedis(found.fromPrice).replace(".00", "")}</>;
 }
 
 /** The kinds of work in a service, from the catalogue, else [fallback]. */

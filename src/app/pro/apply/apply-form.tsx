@@ -1,7 +1,14 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
-import { useActionState, useEffect, useRef, type FormEvent } from "react";
+import { trackLead } from "@/components/meta-pixel";
+import { useRouter, useSearchParams } from "next/navigation";
+import {
+  startTransition,
+  useActionState,
+  useEffect,
+  useRef,
+  type FormEvent,
+} from "react";
 
 import { readFirstTouch } from "@/components/attribution";
 import { buttonClass } from "@/components/ui";
@@ -31,16 +38,45 @@ function FieldError({ id, message }: { id: string; message?: string }) {
 
 export function ApplyForm() {
   const params = useSearchParams();
-  const [state, action, pending] = useActionState<ApplyState, FormData>(apply, {});
+  const [state, action, pending] = useActionState<ApplyState, FormData>(
+    apply,
+    {},
+  );
 
-  // Credit the application to the ad or flyer that first brought them.
-  const addSource = (event: FormEvent<HTMLFormElement>) => {
-    const touch = readFirstTouch();
-    const fields = event.currentTarget.elements;
-    for (const name of ["source", "medium", "campaign"] as const) {
-      const input = fields.namedItem(name) as HTMLInputElement | null;
-      if (input) input.value = touch[name] ?? "";
+  const router = useRouter();
+  useEffect(() => {
+    if (!state.completed) return;
+    const { reference, alreadyRegistered } = state.completed;
+    const query = new URLSearchParams({ ref: reference });
+    if (alreadyRegistered) query.set("registered", "1");
+    else if (reference) {
+      try {
+        trackLead(reference);
+      } catch {
+        /* Analytics must never block verification. */
+      }
     }
+    router.replace("/pro/next?" + query);
+  }, [state.completed, router]);
+
+  const sending = useRef(false);
+  useEffect(() => {
+    sending.current = false;
+  }, [state]);
+
+  const send = (event: FormEvent<HTMLFormElement>) => {
+    // React empties a form it submits itself, and can't refill the select.
+    // Sending it here keeps every answer in place when a send fails.
+    event.preventDefault();
+    // The button only looks disabled after a render; this catches a double tap.
+    if (sending.current || state.completed) return;
+    sending.current = true;
+    const form = new FormData(event.currentTarget);
+    // Credit the application to the ad or flyer that first brought them.
+    const touch = readFirstTouch();
+    for (const name of ["source", "medium", "campaign"] as const)
+      form.set(name, touch[name] ?? "");
+    startTransition(() => action(form));
   };
 
   // After a failed send, take the person to the first thing to fix.
@@ -50,7 +86,7 @@ export function ApplyForm() {
       '[aria-invalid="true"], [role="alert"]',
     );
     first?.focus({ preventScroll: true });
-    first?.scrollIntoView({ block: "center", behavior: "smooth" });
+    first?.scrollIntoView({ block: "center" });
   }, [state]);
 
   const preset = params.get("service");
@@ -66,7 +102,7 @@ export function ApplyForm() {
     <form
       ref={formRef}
       action={action}
-      onSubmit={addSource}
+      onSubmit={send}
       noValidate
       className="space-y-6"
     >
@@ -81,11 +117,14 @@ export function ApplyForm() {
       )}
 
       <div>
-        <label htmlFor="phoneNumber" className="block text-[15px] font-semibold">
+        <label
+          htmlFor="phoneNumber"
+          className="block text-[15px] font-semibold"
+        >
           Phone number (WhatsApp)
         </label>
         <p className="mt-0.5 text-[14px] text-muted">
-          We text the GRID Pro app to this number. Use it to sign in.
+          Use this same number to sign in to GRID Pro.
         </p>
         <input
           id="phoneNumber"
@@ -133,6 +172,7 @@ export function ApplyForm() {
               <input
                 type="checkbox"
                 name="services"
+                aria-invalid={Boolean(e.services)}
                 value={s.slug}
                 defaultChecked={chosen(s.slug)}
                 className="h-5 w-5 shrink-0 accent-navy"
@@ -198,12 +238,17 @@ export function ApplyForm() {
           <input
             type="checkbox"
             name="consent"
-            defaultChecked
+            aria-invalid={Boolean(e.consent)}
+            aria-describedby={e.consent ? "consent-error" : undefined}
+            defaultChecked={state.values?.consent === "on"}
             className="mt-0.5 h-5 w-5 shrink-0 accent-navy"
           />
           <span className="text-muted">
             GRID can text and WhatsApp me about my application. See our{" "}
-            <a href="/legal/privacy" className="font-semibold text-navy underline">
+            <a
+              href="/legal/privacy"
+              className="font-semibold text-navy underline"
+            >
               privacy policy
             </a>
             .
@@ -213,7 +258,10 @@ export function ApplyForm() {
       </div>
 
       {/* Hidden from people; bots fill it in. */}
-      <div aria-hidden="true" className="absolute left-[-9999px] h-0 overflow-hidden">
+      <div
+        aria-hidden="true"
+        className="absolute left-[-9999px] h-0 overflow-hidden"
+      >
         <label>
           Company
           <input name="company" tabIndex={-1} autoComplete="off" />
@@ -225,10 +273,14 @@ export function ApplyForm() {
 
       <button
         type="submit"
-        disabled={pending}
+        disabled={pending || Boolean(state.completed)}
         className={buttonClass("primary", "w-full disabled:opacity-70")}
       >
-        {pending ? "Sending…" : "Send my application"}
+        {state.completed
+          ? "Opening next steps…"
+          : pending
+            ? "Sending…"
+            : "Send my application"}
       </button>
       <p className="text-center text-[13px] text-muted">
         GRID will never ask for your Mobile Money PIN.
