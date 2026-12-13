@@ -1,11 +1,36 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ApplyBand } from "./apply-band";
-import { EarningsExample, EarningsTable, SkillList } from "./earnings";
+import {
+  EarningsExample,
+  EarningsTable,
+  LeadPay,
+  SkillList,
+} from "./earnings";
 import { CheckList, Faq, Steps } from "./ui";
 import { proFaq, proSteps } from "@/content/pro";
-import { baseRequirements, trades, type Trade } from "@/content/trades";
+import {
+  baseRequirements,
+  proCraft,
+  trades,
+  type Craft,
+  type Trade,
+} from "@/content/trades";
 import { getCatalogue } from "@/lib/catalogue";
+
+/** The case for skilled hands, said plainly and large. */
+function CraftBand({ craft }: { craft: Craft }) {
+  return (
+    <section className="craft">
+      <div className="wrap">
+        <h2>
+          {craft.claim} <span>{craft.limit}</span>
+        </h2>
+        <p>{craft.body}</p>
+      </div>
+    </section>
+  );
+}
 
 export async function Recruitment({ trade }: { trade?: Trade }) {
   const catalogue = await getCatalogue();
@@ -15,6 +40,7 @@ export async function Recruitment({ trade }: { trade?: Trade }) {
     ? "/pro/apply?service=" + trade.service
     : "/pro/apply";
   const hasEstimates = trades.some((t) => example(t.service));
+  const leadJob = trade && example(trade.service);
   const hero = trade ?? trades.find((t) => t.service === "laundry")!;
   return (
     <>
@@ -29,9 +55,19 @@ export async function Recruitment({ trade }: { trade?: Trade }) {
             Join GRID Pro and get verified before home service bookings open in
             Accra.
           </p>
-          <Link className="action" href={applyHref}>
-            Apply now
-          </Link>
+          {catalogue && leadJob && (
+            <LeadPay job={leadJob} fee={catalogue.feePercent} />
+          )}
+          <div className="actions">
+            <Link className="action" href={applyHref}>
+              Apply now
+            </Link>
+            {(trade ? leadJob : hasEstimates) && (
+              <a className="under" href="#earnings">
+                {trade ? "See pay for every job" : "See estimated earnings"}
+              </a>
+            )}
+          </div>
         </div>
         <Image
           src={"/website/" + hero.service + ".webp"}
@@ -42,14 +78,21 @@ export async function Recruitment({ trade }: { trade?: Trade }) {
           preload
         />
       </section>
+      {!trade && <CraftBand craft={proCraft} />}
       <section className="paper" id="trades">
         {trade ? (
-          <div className="wrap spread">
+          <div className="wrap spread from-top">
             <div>
               <h2>Work you can take on</h2>
               <div className="mt-6">
                 <SkillList service={trade.service} fallback={trade.work} />
               </div>
+              {example(trade.service) && (
+                <p className="mt-6">
+                  When bookings open, each offer will show the job, the place,
+                  the time and your earnings. You choose whether to take it.
+                </p>
+              )}
             </div>
             {example(trade.service) ? (
               <div id="earnings">
@@ -82,8 +125,8 @@ export async function Recruitment({ trade }: { trade?: Trade }) {
                   <div key={t.path}>
                     <Link className="trade-link" href={"/pro/" + t.path}>
                       <Image
-                        src={"/website/" + t.service + ".webp"}
-                        alt={t.alt}
+                        src={t.detail?.src ?? `/website/${t.service}.webp`}
+                        alt={t.detail?.alt ?? t.alt}
                         width={520}
                         height={330}
                         sizes="(max-width:760px) 92vw, (max-width:960px) 46vw, 300px"
@@ -100,11 +143,12 @@ export async function Recruitment({ trade }: { trade?: Trade }) {
           </div>
         )}
       </section>
+      {trade && <CraftBand craft={trade.craft} />}
       <section id="verification" className="wrap block-space">
         <h2 className="mb-9">From application to first payout</h2>
         <Steps steps={proSteps} />
         <div className="spread requirements">
-          <div>
+          <div className="ready">
             <h3 className="mb-5">What you’ll need</h3>
             <CheckList
               items={[
@@ -114,6 +158,9 @@ export async function Recruitment({ trade }: { trade?: Trade }) {
                 ]),
               ]}
             />
+            <Link className="action" href={applyHref}>
+              Apply now
+            </Link>
           </div>
           <div>
             <h3 className="mb-5">Questions about joining</h3>

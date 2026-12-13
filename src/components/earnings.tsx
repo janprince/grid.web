@@ -1,5 +1,6 @@
 import {
   cedis,
+  cedisShort,
   earningFor,
   getCatalogue,
   type CataloguePackage,
@@ -24,6 +25,19 @@ export function EarningsExample({
       <strong className="mt-1 block text-lg text-success">
         {cedis(earningFor(job.price, fee))}
       </strong>
+    </div>
+  );
+}
+
+/** One job's pay, large, for the opening of a trade page. */
+export function LeadPay({ job, fee }: { job: CataloguePackage; fee: number }) {
+  return (
+    <div className="lead-pay">
+      <strong>{cedisShort(earningFor(job.price, fee))}</strong>
+      <span>
+        <b>{packageLabel(job)}</b>
+        Estimated pay after GRID’s {fee}% fee
+      </span>
     </div>
   );
 }
@@ -88,7 +102,7 @@ export async function SkillList({
       {items.map((s) => (
         <li
           key={s}
-          className="rounded-full bg-chip px-4 py-2 text-[14px] font-semibold text-ink"
+          className="rounded-full bg-white px-4 py-2 text-[14px] font-semibold text-ink"
         >
           {s}
         </li>

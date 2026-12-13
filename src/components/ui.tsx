@@ -14,7 +14,7 @@ const variants: Record<Variant, string> = {
 };
 
 export const buttonClass = (variant: Variant = "primary", extra = "") =>
-  `inline-flex h-14 items-center justify-center gap-2 rounded-[var(--radius-btn)] px-6 text-base font-bold tracking-[-0.01em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber ${variants[variant]} ${extra}`;
+  `inline-flex h-14 items-center justify-center gap-2 rounded-full px-6 text-base font-bold tracking-[-0.01em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber ${variants[variant]} ${extra}`;
 
 export function ButtonLink({
   variant = "primary",
@@ -24,18 +24,20 @@ export function ButtonLink({
   return <Link className={buttonClass(variant, className)} {...props} />;
 }
 
-/** Page-width container with the 20px phone gutter. */
+/** The page width every section shares, or a narrower column for reading. */
 export function Container({
   children,
-  width = "max-w-6xl",
+  width,
   className = "",
 }: {
   children: ReactNode;
   className?: string;
-  width?: "max-w-6xl" | "max-w-3xl" | "max-w-2xl";
+  width?: "max-w-3xl" | "max-w-2xl";
 }) {
   return (
-    <div className={`mx-auto w-full px-5 sm:px-8 ${width} ${className}`}>
+    <div
+      className={`${width ? `mx-auto w-full px-5 sm:px-8 ${width}` : "measure"} ${className}`}
+    >
       {children}
     </div>
   );

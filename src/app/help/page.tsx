@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 const paymentQuestions = [
   {
-    q: "I paid but my ECG token or bill hasn't come through.",
+    q: "I paid but my ECG top-up or bill hasn't come through.",
     a: "Most payments finish in under a minute. Open Activity in the app to see where it stands. If it says failed, you have not been charged, or a refund is on the way. If you're unsure, WhatsApp us with the reference.",
   },
   {

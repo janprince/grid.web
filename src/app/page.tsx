@@ -15,6 +15,21 @@ const bills = [
   ["startimes", "StarTimes"],
 ];
 
+const ecgSteps = [
+  [
+    "Pick your meter",
+    "Save it once and it’s ready the next time the lights go out.",
+  ],
+  [
+    "Enter an amount",
+    "GRID adds no fee. Any network charge shows on the MoMo prompt.",
+  ],
+  [
+    "Approve with your MoMo PIN",
+    "We’ll text you when the payment is complete. Your receipt stays in Activity.",
+  ],
+];
+
 export default function HomePage() {
   return (
     <>
@@ -53,7 +68,7 @@ export default function HomePage() {
               <Image src="/website/ecg.webp" width={43} height={43} alt="" />
               <div>
                 <b>ECG prepaid</b>
-                <span>Token ready</span>
+                <span>Payment complete</span>
               </div>
               <i>✓</i>
             </div>
@@ -74,18 +89,39 @@ export default function HomePage() {
             </figure>
           ))}
         </div>
-        <div className="spread">
-          <h2>From your meter to your mobile.</h2>
+        <div className="spread ecg">
           <div>
+            <h2>From your meter to your mobile.</h2>
+            <ol>
+              {ecgSteps.map(([title, body], i) => (
+                <li key={title}>
+                  <span aria-hidden="true">{i + 1}</span>
+                  <div>
+                    <h3>{title}</h3>
+                    <p>{body}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
             <p>
-              Save your meter and account numbers once. Next time the lights go
-              out, choose your meter, enter an amount and approve the MoMo
-              prompt.
+              Water, TV, airtime, data and broadband work the same way.
             </p>
-            <p>
-              You’ll find your token in Activity, alongside your water, TV,
-              airtime, data and broadband payments.
-            </p>
+          </div>
+          <div className="ecg-visual">
+            <div className="device upright">
+              <Image
+                src="/website/ecg-confirm.webp"
+                width={850}
+                height={1897}
+                sizes="300px"
+                alt="Confirming a GH₵ 100 ECG top-up in GRID, with no GRID fee"
+              />
+            </div>
+            {/* The text GRID sends once ECG confirms the payment. */}
+            <div className="text-message" aria-hidden="true">
+              <b>GRID</b>
+              Your GHS 100.00 ECG prepaid payment for 0123456789012 is complete.
+            </div>
           </div>
         </div>
       </section>
