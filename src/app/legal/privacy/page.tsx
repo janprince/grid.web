@@ -4,6 +4,7 @@ import { DocPage } from "@/components/legal";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/legal/privacy" },
   title: "Privacy policy",
   description: "What GRID collects, why, who we share it with and your rights.",
 };

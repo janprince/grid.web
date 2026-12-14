@@ -35,11 +35,18 @@ export const apiUrl = (
 /**
  * GRID's live services and prices, read from the API and kept for an hour.
  * Null when the API can't be reached, so pages hide prices rather than show
- * stale or invented ones.
+ * stale or invented ones. A failure is only kept for a minute: otherwise one
+ * missed request would hide every price for the hour.
  */
 export async function getCatalogue(): Promise<Catalogue | null> {
   "use cache";
-  cacheLife("hours");
+  const catalogue = await fetchCatalogue();
+  if (catalogue) cacheLife("hours");
+  else cacheLife("minutes");
+  return catalogue;
+}
+
+async function fetchCatalogue(): Promise<Catalogue | null> {
   try {
     const res = await fetch(`${apiUrl}/api/v1/service-catalogue`, {
       headers: { Accept: "application/json" },

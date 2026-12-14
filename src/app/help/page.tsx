@@ -4,37 +4,36 @@ import { ButtonLink, Container, Faq, Overline } from "@/components/ui";
 import { site, telLink, whatsappLink } from "@/lib/site";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/help" },
   title: "Help",
   description: "Get help with GRID and GRID Pro: call, WhatsApp or email us.",
 };
 
-const questions = [
+const paymentQuestions = [
   {
-    q: "I paid but my ECG token or bill hasn't come through.",
+    q: "I paid but my ECG top-up or bill hasn't come through.",
     a: "Most payments finish in under a minute. Open Activity in the app to see where it stands. If it says failed, you have not been charged, or a refund is on the way. If you're unsure, WhatsApp us with the reference.",
   },
   {
     q: "I didn't get the Mobile Money prompt.",
     a: "Make sure your phone is on and unlocked. You can also approve it from your wallet's menu under pending approvals. GRID will never ask for your PIN.",
   },
+];
+const serviceQuestions = [
   {
-    q: "What if no professional is available for my booking?",
-    a: "GRID holds your payment until the job is done. If no one can take the job, you get your money back.",
+    q: "When can I book a home service?",
+    a: "Bookings will open in Accra first. The app will show when cleaning, laundry, AC servicing and pest control are available.",
   },
   {
     q: "How do I join GRID Pro?",
-    a: "Apply on this site. We text you the GRID Pro app; sign in with the same number and finish your verification in the app.",
-  },
-  {
-    q: "How do I delete my account?",
-    a: "See the account deletion page for the steps.",
+    a: "Apply online and download GRID Pro on the confirmation page. Use the same number to sign in and complete verification before bookings open.",
   },
 ];
 
 export default function HelpPage() {
   return (
     <section className="py-12 sm:py-16">
-      <Container className="max-w-3xl">
+      <Container width="max-w-3xl">
         <Overline>Help</Overline>
         <h1 className="mt-2 text-[34px] font-extrabold leading-tight tracking-[-0.02em] sm:text-[42px]">
           We&apos;re here to help
@@ -53,9 +52,19 @@ export default function HelpPage() {
           </ButtonLink>
         </div>
 
-        <h2 className="mt-14 text-[22px] font-bold">Common questions</h2>
+        <h2 className="mt-14 text-[22px] font-bold">Utility payments</h2>
         <div className="mt-5">
-          <Faq items={questions} />
+          <Faq items={paymentQuestions} />
+          <h2 className="mt-10 mb-5 text-[22px] font-bold">
+            Home services and GRID Pro
+          </h2>
+          <Faq items={serviceQuestions} />
+          <div className="flex flex-wrap gap-5 mt-8">
+            <ButtonLink href="/pro/apply">Join GRID Pro</ButtonLink>
+            <ButtonLink variant="secondary" href="/account/delete">
+              Delete your account
+            </ButtonLink>
+          </div>
         </div>
       </Container>
     </section>

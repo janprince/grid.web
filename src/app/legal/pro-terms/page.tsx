@@ -5,6 +5,7 @@ import { getCatalogue } from "@/lib/catalogue";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/legal/pro-terms" },
   title: "GRID Pro terms",
   description: "The terms for professionals who take jobs through GRID Pro.",
 };

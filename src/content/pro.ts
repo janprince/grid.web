@@ -2,27 +2,31 @@ import { site } from "@/lib/site";
 
 export const proSteps = [
   {
-    title: "Apply in two minutes",
-    body: "Tell us your trade and where you live. We text you the GRID Pro app.",
+    title: "Apply online",
+    body: "Tell us your trade and where you live. Download GRID Pro after you apply.",
   },
   {
     title: "Get verified",
     body: "Add your Ghana Card, a selfie and your Mobile Money number in the app. We check every professional.",
   },
   {
-    title: "Get jobs near you",
-    body: "Job offers come to your phone with the price and what you'll earn. Accept the ones that suit you.",
+    title: "Choose your jobs",
+    body: "Once bookings open, you’ll see the work, location and earnings before you accept.",
   },
   {
     title: "Get paid",
-    body: "Your earnings are ready after every job and paid to your Mobile Money every Friday.",
+    body: "You’ll receive your earnings by Mobile Money on Fridays.",
   },
 ];
 
-export const proFaq = (keepPercent: number) => [
+export const proFaq = (keepPercent?: number) => [
+  {
+    q: "Can I start working today?",
+    a: "We’re verifying professionals ahead of launch in Accra. Job offers will begin when customers can book services in your area.",
+  },
   {
     q: "Does it cost anything to join?",
-    a: `No. There's no fee to join GRID Pro. GRID keeps a share of each job, and you keep ${keepPercent}% of the price. You see exactly what you'll earn before you accept a job.`,
+    a: `No. There's no fee to join GRID Pro. ${keepPercent === undefined ? "GRID takes a share of each job." : `You’ll keep ${keepPercent}% of the price.`} You see exactly what you'll earn before you accept a job.`,
   },
   {
     q: "Who sets the price?",
@@ -34,7 +38,7 @@ export const proFaq = (keepPercent: number) => [
   },
   {
     q: "When and how am I paid?",
-    a: "Customers pay GRID when they book. Your earnings are ready once the job is done and are paid to your Mobile Money every Friday.",
+    a: "Customers will pay GRID at booking. GRID will send earnings from completed jobs to your Mobile Money account on Fridays.",
   },
   {
     q: "Where are the jobs?",
