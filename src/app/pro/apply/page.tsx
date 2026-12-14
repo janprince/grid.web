@@ -7,6 +7,7 @@ import { baseRequirements } from "@/content/trades";
 import { ApplyForm } from "./apply-form";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/pro/apply" },
   title: "Apply to GRID Pro",
   description:
     "Apply online and finish verification in GRID Pro before bookings open.",

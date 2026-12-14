@@ -11,6 +11,8 @@ export type Trade = {
   people: string;
   /** "Cleaning" */
   label: string;
+  /** "Cleaning jobs", as people search for the work. */
+  jobs: string;
   headline: string;
   lead: string;
   /** What the work involves, shown when the live catalogue has no skills. */
@@ -39,6 +41,7 @@ export const trades: Trade[] = [
     service: "cleaning",
     people: "Cleaners",
     label: "Cleaning",
+    jobs: "Cleaning jobs",
     headline: "Bring your cleaning skills to GRID.",
     lead: "From regular visits to a move-out clean, you’ll see the size of the home and the pay before you accept.",
     work: [
@@ -61,6 +64,7 @@ export const trades: Trade[] = [
     service: "laundry",
     people: "Laundry professionals",
     label: "Laundry",
+    jobs: "Laundry jobs",
     headline: "Grow your laundry business with GRID.",
     lead: "Offer pickup, washing and delivery to households near you. You’ll see the order and your earnings together.",
     work: [
@@ -87,6 +91,7 @@ export const trades: Trade[] = [
     service: "ac-servicing",
     people: "AC technicians",
     label: "AC servicing",
+    jobs: "AC technician jobs",
     headline: "Get verified for AC work in Accra.",
     lead: "Service split units near you. Each offer will show the number of units, the work involved and your earnings.",
     work: [
@@ -109,6 +114,7 @@ export const trades: Trade[] = [
     service: "pest-control",
     people: "Pest control professionals",
     label: "Pest control",
+    jobs: "Pest control jobs",
     headline: "Help protect homes across Accra.",
     lead: "Bring your pest control experience to GRID. Review the treatment and property size before accepting a visit.",
     work: ["General fumigation", "Rodent control", "Termite inspection"],

@@ -52,8 +52,8 @@ export async function Recruitment({ trade }: { trade?: Trade }) {
               "A phone can book a laundry pickup. It takes a skilled pair of hands to get a shirt pressed just right."}
           </p>
           <p>
-            Join GRID Pro and get verified before home service bookings open in
-            Accra.
+            {trade?.jobs ?? "Home service jobs"} in Accra will open with
+            customer bookings. Join GRID Pro and get verified first.
           </p>
           {catalogue && leadJob && (
             <LeadPay job={leadJob} fee={catalogue.feePercent} />

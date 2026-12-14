@@ -1,5 +1,8 @@
 import Link from "next/link";
 
+import { bills } from "@/content/bills";
+import { homeServices } from "@/content/services";
+import { trades } from "@/content/trades";
 import { site, telLink, whatsappLink } from "@/lib/site";
 
 import { Wordmark } from "./brand";
@@ -7,33 +10,31 @@ import { Container } from "./ui";
 
 const columns = [
   {
-    title: "GRID",
-    links: [
-      { href: "/", label: "Home" },
-      { href: "/#services", label: "Services" },
-      { href: "/#bills", label: "Pay bills" },
-      { href: "/help", label: "Help" },
-    ],
+    title: "Home services",
+    links: homeServices.map((s) => ({
+      href: `/services/${s.slug}`,
+      label: s.name,
+    })),
+  },
+  {
+    title: "Pay bills",
+    links: bills.map((b) => ({ href: `/pay/${b.slug}`, label: b.name })),
   },
   {
     title: "GRID Pro",
     links: [
       { href: "/pro", label: "Join GRID Pro" },
-      { href: "/pro/cleaners", label: "Cleaners" },
-      { href: "/pro/ac-technicians", label: "AC technicians" },
-      { href: "/pro/pest-control", label: "Pest control" },
-      { href: "/pro/laundry", label: "Laundry" },
+      ...trades.map((t) => ({ href: `/pro/${t.path}`, label: t.jobs })),
     ],
   },
-  {
-    title: "Legal",
-    links: [
-      { href: "/legal/terms", label: "Terms of use" },
-      { href: "/legal/privacy", label: "Privacy policy" },
-      { href: "/legal/pro-terms", label: "GRID Pro terms" },
-      { href: "/account/delete", label: "Delete your account" },
-    ],
-  },
+];
+
+const legal = [
+  { href: "/help", label: "Help" },
+  { href: "/legal/terms", label: "Terms of use" },
+  { href: "/legal/privacy", label: "Privacy policy" },
+  { href: "/legal/pro-terms", label: "GRID Pro terms" },
+  { href: "/account/delete", label: "Delete your account" },
 ];
 
 export function SiteFooter() {
@@ -75,8 +76,17 @@ export function SiteFooter() {
           </div>
         ))}
       </Container>
-      <Container className="border-t border-line py-6 text-[13px] text-muted">
-        © GRID. Payments by Mobile Money through Hubtel.
+      <Container className="flex flex-wrap justify-between gap-x-10 gap-y-4 border-t border-line py-6 text-[13px] text-muted">
+        <p>© GRID. Payments by Mobile Money through Hubtel.</p>
+        <ul className="flex flex-wrap gap-x-6 gap-y-3">
+          {legal.map((l) => (
+            <li key={l.href}>
+              <Link href={l.href} className="hover:text-navy">
+                {l.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
       </Container>
     </footer>
   );

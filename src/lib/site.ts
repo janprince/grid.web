@@ -6,11 +6,13 @@
  */
 export const site = {
   name: "GRID",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://grid.com.gh",
+  /** The one address search engines should index. grid.com.gh redirects here. */
+  url: "https://www.grid.com.gh",
   tagline: "One app for everything home.",
   play: "https://play.google.com/store/apps/details?id=com.grid.home",
+  playPro: "https://play.google.com/store/apps/details?id=com.grid.pro",
   description:
-    "Pay for ECG, water, TV, airtime and data with Mobile Money on Android. Cleaning, laundry, AC servicing and pest control are coming soon in Accra.",
+    "Pay ECG, Ghana Water, TV, airtime and data with Mobile Money, with no GRID fee. Home cleaning, laundry, AC servicing and pest control are coming soon in Accra.",
 
   support: {
     /** PLACEHOLDER */

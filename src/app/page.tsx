@@ -1,18 +1,65 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/lib/site";
+import { Closing } from "@/components/closing";
+import { JsonLd } from "@/components/json-ld";
 import { PlayLink } from "@/components/play-link";
 import { trades } from "@/content/trades";
 
+export const metadata: Metadata = { alternates: { canonical: "/" } };
+
+/** Who GRID is, for search engines: the brand, this site and the app. */
+const organization = { "@id": `${site.url}/#org` };
+const about = {
+  "@graph": [
+    {
+      "@type": "Organization",
+      ...organization,
+      name: "GRID",
+      alternateName: "GRID Ghana",
+      url: `${site.url}/`,
+      logo: `${site.url}/logo.png`,
+      description: "Home services and bill payments in one app, made in Accra.",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Accra",
+        addressCountry: "GH",
+      },
+      areaServed: { "@type": "Country", name: "Ghana" },
+      sameAs: [site.play, site.playPro],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${site.url}/#site`,
+      name: "GRID",
+      alternateName: ["GRID Ghana", "grid.com.gh"],
+      url: `${site.url}/`,
+      inLanguage: "en-GH",
+      publisher: organization,
+    },
+    {
+      "@type": "MobileApplication",
+      name: "GRID",
+      operatingSystem: "Android",
+      applicationCategory: "LifestyleApplication",
+      url: site.play,
+      description: site.description,
+      offers: { "@type": "Offer", price: 0, priceCurrency: "GHS" },
+      publisher: organization,
+    },
+  ],
+};
+
 const bills = [
-  ["ecg", "ECG"],
-  ["gwcl", "Ghana Water"],
-  ["mtn", "MTN"],
-  ["telecel", "Telecel"],
-  ["at", "AT"],
-  ["dstv", "DStv"],
-  ["gotv", "GOtv"],
-  ["startimes", "StarTimes"],
+  ["ecg", "ECG", "ecg-prepaid"],
+  ["gwcl", "Ghana Water", "ghana-water"],
+  ["mtn", "MTN", "airtime-and-data"],
+  ["telecel", "Telecel", "airtime-and-data"],
+  ["at", "AT", "airtime-and-data"],
+  ["dstv", "DStv", "tv-subscriptions"],
+  ["gotv", "GOtv", "tv-subscriptions"],
+  ["startimes", "StarTimes", "tv-subscriptions"],
 ];
 
 const ecgSteps = [
@@ -33,6 +80,7 @@ const ecgSteps = [
 export default function HomePage() {
   return (
     <>
+      <JsonLd data={about} />
       <section className="home-hero">
         <div className="wrap opening">
           <div className="intro">
@@ -43,13 +91,14 @@ export default function HomePage() {
             </h1>
             <p>
               Buy ECG prepaid, pay your water and TV bills, and top up data with
-              Mobile Money. Home services are coming soon.
+              Mobile Money. Cleaning, laundry, AC servicing and pest control are
+              coming soon in Accra.
             </p>
             <div className="actions">
               <PlayLink />
-              <a href="#services" className="under">
+              <Link href="/services" className="under">
                 Explore services
-              </a>
+              </Link>
             </div>
             <small>Early access on Android</small>
           </div>
@@ -77,16 +126,16 @@ export default function HomePage() {
       </section>
       <section id="bills" className="wrap bills">
         <div className="bill-logos">
-          {bills.map(([slug, name]) => (
-            <figure key={slug}>
+          {bills.map(([logo, name, slug]) => (
+            <Link key={logo} href={`/pay/${slug}`}>
               <Image
-                src={"/website/" + slug + ".webp"}
+                src={"/website/" + logo + ".webp"}
                 width={56}
                 height={56}
                 alt=""
               />
-              <figcaption>{name}</figcaption>
-            </figure>
+              {name}
+            </Link>
           ))}
         </div>
         <div className="spread ecg">
@@ -104,7 +153,8 @@ export default function HomePage() {
               ))}
             </ol>
             <p>
-              Water, TV, airtime, data and broadband work the same way.
+              Water, TV, airtime, data and broadband work the same way.{" "}
+              <Link href="/pay">See every bill</Link>
             </p>
           </div>
           <div className="ecg-visual">
@@ -133,7 +183,11 @@ export default function HomePage() {
           </div>
           <div className="gallery">
             {trades.map((t) => (
-              <figure key={t.service}>
+              <Link
+                key={t.service}
+                className="trade-link"
+                href={`/services/${t.service}`}
+              >
                 <Image
                   src={"/website/" + t.service + ".webp"}
                   alt={t.alt}
@@ -141,11 +195,9 @@ export default function HomePage() {
                   height={650}
                   sizes="(max-width: 760px) 78vw, (max-width: 960px) 52vw, 470px"
                 />
-                <figcaption>
-                  <h3>{t.label}</h3>
-                  <p>{t.preview}</p>
-                </figcaption>
-              </figure>
+                <h3>{t.label} →</h3>
+                <p>{t.preview}</p>
+              </Link>
             ))}
           </div>
           <div className="spread promise">
@@ -177,23 +229,7 @@ export default function HomePage() {
           </Link>
         </div>
       </section>
-      <section className="closing">
-        <div className="wrap section-top">
-          <div>
-            <h2>Ready for your next top-up?</h2>
-            <PlayLink />
-          </div>
-          <a href={site.play} className="hidden md:block">
-            <Image
-              unoptimized
-              src="/website/google-play.png"
-              width={138}
-              height={138}
-              alt="Scan to get GRID on Google Play"
-            />
-          </a>
-        </div>
-      </section>
+      <Closing title="Ready for your next top-up?" />
     </>
   );
 }

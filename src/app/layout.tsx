@@ -11,7 +11,7 @@ import "./globals.css";
 import "./website.css";
 
 const jakarta = localFont({
-  src: "./fonts/PlusJakartaSans-Variable.ttf",
+  src: "./fonts/PlusJakartaSans-Variable.woff2",
   variable: "--font-jakarta",
   weight: "200 800",
   display: "swap",
@@ -20,7 +20,7 @@ const jakarta = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `GRID — ${site.tagline.replace(/\.$/, "")}`,
+    default: "GRID · Home services and bill payments in Accra, Ghana",
     template: "%s · GRID",
   },
   description: site.description,

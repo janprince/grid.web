@@ -4,6 +4,7 @@ import { ButtonLink, Container, Faq, Overline } from "@/components/ui";
 import { site, telLink, whatsappLink } from "@/lib/site";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/help" },
   title: "Help",
   description: "Get help with GRID and GRID Pro: call, WhatsApp or email us.",
 };

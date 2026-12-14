@@ -136,6 +136,20 @@ export function SiteHeader() {
     </Link>
   );
 
+  const current = (section: string) =>
+    path === section || path.startsWith(`${section}/`) ? "page" : undefined;
+  const household = (
+    <>
+      <Link href="/pay" aria-current={current("/pay")}>
+        Pay bills
+      </Link>
+      <Link href="/services" aria-current={current("/services")}>
+        Home services
+        <Soon />
+      </Link>
+    </>
+  );
+
   return (
     <header
       ref={header}
@@ -192,11 +206,7 @@ export function SiteHeader() {
               </>
             ) : (
               <>
-                <Link href="/#bills">Pay bills</Link>
-                <Link href="/#services">
-                  Home services
-                  <Soon />
-                </Link>
+                {household}
               </>
             )}
             {help}
@@ -262,11 +272,7 @@ export function SiteHeader() {
               </>
             ) : (
               <>
-                <Link href="/#bills">Pay bills</Link>
-                <Link href="/#services">
-                  Home services
-                  <Soon />
-                </Link>
+                {household}
                 {help}
               </>
             )}

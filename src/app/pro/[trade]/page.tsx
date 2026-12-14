@@ -9,8 +9,9 @@ export async function generateMetadata({ params }: PageProps<"/pro/[trade]">) {
   const trade = tradeByPath((await params).trade);
   if (!trade) return {};
   return {
-    title: trade.label + " in Accra · Join GRID Pro",
-    description: trade.lead + " Apply before bookings open.",
+    title: { absolute: `${trade.jobs} in Accra · GRID Pro` },
+    description: `Get ${trade.jobs.replace(/^(?!AC)./, (c) => c.toLowerCase())} in Accra with GRID Pro. See estimated pay per job, what you need to join and how verification works. Free to apply before bookings open.`,
+    alternates: { canonical: `/pro/${trade.path}` },
   };
 }
 export default async function TradePage({ params }: PageProps<"/pro/[trade]">) {

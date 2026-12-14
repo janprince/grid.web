@@ -5,6 +5,7 @@ import { ButtonLink } from "@/components/ui";
 import { site, whatsappLink } from "@/lib/site";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/account/delete" },
   title: "Delete your account",
   description:
     "How to delete your GRID or GRID Pro account and what happens to your data.",
