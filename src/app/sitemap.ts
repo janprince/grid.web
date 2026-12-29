@@ -16,7 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/pro",
     ...trades.map((t) => `/pro/${t.path}`),
     "/pro/apply",
-    "/help",
+    "/support",
     "/legal/terms",
     "/legal/privacy",
     "/legal/pro-terms",
