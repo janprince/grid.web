@@ -131,7 +131,7 @@ export function SiteHeader() {
   }, [open]);
 
   const help = (
-    <Link href="/help" aria-current={path === "/help" ? "page" : undefined}>
+    <Link href="/support" aria-current={path === "/support" ? "page" : undefined}>
       Help
     </Link>
   );
@@ -215,7 +215,7 @@ export function SiteHeader() {
 
         <div className="mast-end">
           {applying ? (
-            <Link className="mast-link" href="/help">
+            <Link className="mast-link" href="/support">
               Get help
             </Link>
           ) : pro ? (

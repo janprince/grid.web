@@ -4,9 +4,9 @@ import { ButtonLink, Container, Faq, Overline } from "@/components/ui";
 import { site, telLink, whatsappLink } from "@/lib/site";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/help" },
-  title: "Help",
-  description: "Get help with GRID and GRID Pro: call, WhatsApp or email us.",
+  alternates: { canonical: "/support" },
+  title: "Support",
+  description: "Get support for the GRID and GRID Pro apps: call, WhatsApp or email us, and find answers about bill payments, bookings and your account.",
 };
 
 const paymentQuestions = [
@@ -30,11 +30,11 @@ const serviceQuestions = [
   },
 ];
 
-export default function HelpPage() {
+export default function SupportPage() {
   return (
     <section className="py-12 sm:py-16">
       <Container width="max-w-3xl">
-        <Overline>Help</Overline>
+        <Overline>GRID support</Overline>
         <h1 className="mt-2 text-[34px] font-extrabold leading-tight tracking-[-0.02em] sm:text-[42px]">
           We&apos;re here to help
         </h1>
@@ -48,7 +48,7 @@ export default function HelpPage() {
             Call {site.support.phone}
           </ButtonLink>
           <ButtonLink href={`mailto:${site.support.email}`} variant="secondary">
-            Email us
+            {site.support.email}
           </ButtonLink>
         </div>
 

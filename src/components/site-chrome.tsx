@@ -30,7 +30,7 @@ const columns = [
 ];
 
 const legal = [
-  { href: "/help", label: "Help" },
+  { href: "/support", label: "Help" },
   { href: "/legal/terms", label: "Terms of use" },
   { href: "/legal/privacy", label: "Privacy policy" },
   { href: "/legal/pro-terms", label: "GRID Pro terms" },

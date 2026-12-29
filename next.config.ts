@@ -16,6 +16,7 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      { source: "/help", destination: "/support", permanent: true },
       {
         // Where "Download GRID Pro" goes: the hosted APK until GRID Pro is on
         // Google Play, then set GRID_PRO_DOWNLOAD_URL to the store link.

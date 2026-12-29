@@ -18,7 +18,7 @@ Next.js (App Router, Cache Components), Tailwind CSS with GRID's design tokens.
 | `/pro/[trade]` | `cleaners`, `laundry`, `ac-technicians`, `pest-control` (content in `src/content/trades.ts`) |
 | `/pro/apply` → `/pro/next` | Application form (server action → `POST /api/v1/provider-leads`), then download and next steps |
 | `/download/pro` | Redirects to `GRID_PRO_DOWNLOAD_URL`, or the APK in `public/downloads/` |
-| `/help`, `/legal/*`, `/account/delete` | Support, draft legal pages, account deletion |
+| `/support`, `/legal/*`, `/account/delete` | Support, draft legal pages, account deletion |
 
 Earnings come from the live `GET /api/v1/service-catalogue`, cached for an hour,
 with the API's rounding. Support contacts in `src/lib/site.ts` are placeholders.
@@ -26,8 +26,8 @@ with the API's rounding. Support contacts in `src/lib/site.ts` are placeholders.
 ## Search
 
 The site's one address is `https://www.grid.com.gh` (`src/lib/site.ts`); the bare
-domain redirects to it. Until launch that address serves `grid-coming-soon`, so
-none of this counts in search until both domains move to this project.
+domain redirects to it. `/support` is the support address given to the app
+stores, so keep it working.
 
 - A new page needs its own title and description, `alternates.canonical` with
   its own path, a place in `src/app/sitemap.ts` and a link from another page.
