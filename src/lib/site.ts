@@ -1,8 +1,8 @@
 /**
  * Everything about GRID the site states as fact, in one place.
  *
- * The support contacts are PLACEHOLDERS (the apps use the same ones): replace
- * them with the real phone, WhatsApp and email before launch.
+ * The support email is still a PLACEHOLDER: grid.com.gh can't receive mail yet.
+ * The apps keep their own copy of the phone number.
  */
 export const site = {
   name: "GRID",
@@ -15,10 +15,9 @@ export const site = {
     "Pay ECG, Ghana Water, TV, airtime and data with Mobile Money, with no GRID fee. Home cleaning, laundry, AC servicing and pest control are coming soon in Accra.",
 
   support: {
-    /** PLACEHOLDER */
-    phone: "+233 30 000 0000",
-    /** PLACEHOLDER — digits only, for wa.me links. */
-    whatsapp: "233300000000",
+    phone: "+233 55 815 1870",
+    /** Digits only, for wa.me links. */
+    whatsapp: "233558151870",
     /** PLACEHOLDER */
     email: "hello@grid.com.gh",
     hours: "Every day, 7am to 9pm",

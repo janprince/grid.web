@@ -21,7 +21,7 @@ Next.js (App Router, Cache Components), Tailwind CSS with GRID's design tokens.
 | `/support`, `/legal/*`, `/account/delete` | Support, draft legal pages, account deletion |
 
 Earnings come from the live `GET /api/v1/service-catalogue`, cached for an hour,
-with the API's rounding. Support contacts in `src/lib/site.ts` are placeholders.
+with the API's rounding. The support email in `src/lib/site.ts` is a placeholder.
 
 ## Search
 
