@@ -19,7 +19,7 @@ export function DocPage({
 }) {
   return (
     <section className="py-12 sm:py-16">
-      <Container className="max-w-3xl">
+      <Container width="max-w-3xl">
         <Overline>{overline}</Overline>
         <h1 className="mt-2 text-[34px] font-extrabold leading-tight tracking-[-0.02em] sm:text-[42px]">
           {title}

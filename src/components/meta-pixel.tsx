@@ -1,7 +1,6 @@
 "use client";
 
 import Script from "next/script";
-import { useEffect } from "react";
 
 const pixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID;
 
@@ -26,10 +25,15 @@ fbq('init','${pixelId}');fbq('track','PageView');`}
   );
 }
 
-/** Tells Meta an application was completed, so ads optimise for it. */
-export function TrackLead() {
-  useEffect(() => {
-    window.fbq?.("track", "Lead");
-  }, []);
-  return null;
+/** A repeat application can return the same lead reference. */
+export function trackLead(reference: string) {
+  if (!window.fbq) return;
+  const key = "grid-lead-" + reference;
+  try {
+    if (localStorage.getItem(key)) return;
+    localStorage.setItem(key, "sent");
+  } catch {
+    // Private browsers can block storage. Meta can also deduplicate by event ID.
+  }
+  window.fbq("track", "Lead", {}, { eventID: reference });
 }

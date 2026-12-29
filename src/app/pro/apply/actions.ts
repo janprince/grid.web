@@ -7,6 +7,7 @@ import { applyServices } from "@/content/trades";
 import { apiUrl } from "@/lib/catalogue";
 
 export type ApplyState = {
+  completed?: { reference: string; alreadyRegistered: boolean };
   message?: string;
   errors?: Partial<Record<Field, string>>;
   /** What was typed, so a failed attempt doesn't empty the form. */
@@ -14,12 +15,7 @@ export type ApplyState = {
 };
 
 type Field =
-  | "fullName"
-  | "phoneNumber"
-  | "services"
-  | "area"
-  | "experience"
-  | "consent";
+  "fullName" | "phoneNumber" | "services" | "area" | "experience" | "consent";
 
 const experiences = ["lt1", "1to3", "3to5", "5plus"];
 const serviceSlugs = applyServices.map((s) => s.slug);
@@ -47,6 +43,7 @@ export async function apply(
     services: form.getAll("services").map(String),
     area: text("area"),
     experience: text("experience"),
+    consent: text("consent"),
   };
 
   // Bots fill every field, including the one people never see.
@@ -109,11 +106,13 @@ export async function apply(
     if (res.status === 429) {
       return {
         values,
-        message: "Too many applications from this connection. Try again in an hour.",
+        message:
+          "Too many applications from this connection. Try again in an hour.",
       };
     }
     if (!res.ok || !body?.success) {
-      const fields = body?.error?.fields as Record<string, string[]> | undefined;
+      const fields = body?.error?.fields as
+        Record<string, string[]> | undefined;
       if (res.status === 400 && fields) {
         const mapped: ApplyState["errors"] = {};
         for (const [name, messages] of Object.entries(fields)) {
@@ -138,7 +137,5 @@ export async function apply(
     };
   }
 
-  const q = new URLSearchParams({ ref: reference });
-  if (alreadyRegistered) q.set("registered", "1");
-  redirect(`/pro/next?${q}`);
+  return { completed: { reference, alreadyRegistered } };
 }

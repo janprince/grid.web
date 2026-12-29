@@ -4,6 +4,7 @@ import { DocPage } from "@/components/legal";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/legal/terms" },
   title: "Terms of use",
   description: "The terms for using GRID to pay bills and book home services.",
 };

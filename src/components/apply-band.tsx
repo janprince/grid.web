@@ -1,9 +1,8 @@
-import { KeepShare } from "./earnings";
 import { ButtonLink, Container, NavyPanel } from "./ui";
 
 /** The closing call to apply, on every GRID Pro page. */
 export function ApplyBand({
-  title = "Start getting jobs near you",
+  title = "Get verified before bookings open",
   service,
 }: {
   title?: string;
@@ -17,8 +16,7 @@ export function ApplyBand({
             {title}
           </h2>
           <p className="mt-2 text-[16px] text-on-navy-muted">
-            It takes two minutes. No fee to join. You keep <KeepShare /> of
-            every job.
+            Joining is free. You’ll finish verification in the Android app.
           </p>
         </div>
         <ButtonLink

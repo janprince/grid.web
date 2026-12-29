@@ -29,6 +29,12 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        // Only www.grid.com.gh belongs in search results, not Vercel's copies.
+        source: "/:path*",
+        has: [{ type: "host", value: ".*\\.vercel\\.app" }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+      },
+      {
         source: "/downloads/:file*.apk",
         headers: [
           {
